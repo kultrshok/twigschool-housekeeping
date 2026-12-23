@@ -1,66 +1,95 @@
 # Twig's Tinker School of House Keeping
 
-An 11-week, self-paced workshop on cleaning and home upkeep from zero. It's written for ADHD, autistic and AuDHD brains, and for people wired for pathological demand avoidance (PDA): every task comes with its reason, there are no "shoulds," every task has a "Done looks like" finish line, and each one comes in three sizes (Crumb, Standard, Great Scott). The weeks can go in any order, and the daily, weekly and monthly checklists reset themselves, with no streaks or scores.
+An 11-week, self-paced workshop on cleaning and home upkeep, starting from no prior experience. It is written for ADHD, autistic and AuDHD users and for pathological demand avoidance (PDA): every task states its reason, has a "Done looks like" finish line and comes in three sizes (Crumb, Standard, Great Scott), and there are no "shoulds". Weeks can be taken in any order. The daily, weekly and monthly checklists reset automatically, without streaks or scores.
 
-Your host is Twig, a sassy tinker gnome who explains the house as a machine.
+The host is Twig, a tinker gnome who explains the house as a machine.
 
-It runs straight from these files in Chrome, Edge or Firefox. There's no server, no install and no account, and nothing leaves your computer. Only the outside links (marked ↗) need the internet.
+The workshop runs from local files in Chrome, Edge or Firefox. It needs no server, installation or account, and sends nothing from the computer. Only outside links (marked ↗) use the internet.
 
-## Start
+## Contents
 
-1. Unzip the folder anywhere you like.
-2. Double-click `index.html`, then click the workshop card. You can also open `courses/house/index.html` directly and bookmark it.
+1. [Installation](#installation)
+2. [Operation](#operation)
+3. [Progress data](#progress-data)
+4. [Workshop outline](#workshop-outline)
+5. [Editing the workshop](#editing-the-workshop)
+6. [Folder layout](#folder-layout)
+7. [License](#license)
+8. [Feedback](#feedback)
 
-**For people new to GitHub, click on release to the right and download the source code zip file, then unzip that**
+## Installation
 
-Keyboard: ← and → move between pages. The goggles button switches between three color themes (workshop, parchment and slate). On a phone the page tidies itself up: compact top bar, the weeks in a drop-down, and tables you can scroll sideways. Ctrl+P prints the current page without the sidebar.
+1. Download the source code zip from the latest release on the GitHub **Releases** page.
+2. Extract it to any location.
+3. Open `index.html` and select the workshop card. `courses/house/index.html` can also be opened directly and bookmarked.
 
-## Your progress
+## Operation
 
-Everything you tick, mark complete, score or type is saved in your browser on this computer. Chrome and Firefox keep separate copies.
+| Control | Function |
+|---|---|
+| ← and → keys | Previous and next page |
+| Goggles button | Cycle the three themes (workshop, parchment, slate) |
+| Ctrl+P | Print the current page without the sidebar |
 
-- **Export** (top bar) saves a `twig-house-progress.json` backup file. **Import** loads it back, on this browser or another one.
-- Clearing your browser's site data wipes progress, so export now and then if you care about it.
+On a phone the page uses a compact top bar, a drop-down week list and horizontally scrollable tables.
 
-## What's in the workshop
+## Progress data
 
-- **Start here:** how the workshop talks to you, the three sizes, what to do when the "I don't want to" wall shows up, and a sensory toolkit.
-- **Phase 1, Brain and Bench:** the cleaning kit, the chemistry that bites (the never-mix list), and systems for brains that do their own thing.
-- **Phase 2, The Shell:** floors, then walls, windows and everything vertical.
-- **Phase 3, Rooms, Routines and Machines:** kitchen and bathroom, dishes, laundry, bedrooms and appliance maintenance.
-- **Phase 4, The Full House Special:** a deep clean for a house with pets, and cleaners from the garden and pantry.
-- **Toolbox:** self-resetting checklists, seasonal and yearly jobs, Rescue Mode for when it's all too much, sleep help, a quick-reference card, free resources, a progress board and a house log.
+Completed items, scores and typed entries are saved in the browser on the local computer.
 
-The examples assume a household with pets and flag the climate-specific bits (hard water, dust, heat, storm season). Keep what fits your house and skip the rest.
+- **Export** (top bar) writes the backup file `twig-house-progress.json`.
+- **Import** restores it in the same or another browser.
 
-## Changing the workshop (optional)
+> [!NOTE]
+> Chrome and Firefox keep separate copies. Clearing the browser's site data erases progress; export a backup first.
 
-The text lives in `courses/house/course.md`. Edit that file, then from this folder run:
+## Workshop outline
+
+| Section | Content |
+|---|---|
+| Start here | Workshop conventions, the three sizes, handling demand resistance, sensory toolkit |
+| Phase 1, Brain and Bench | Cleaning kit, hazardous chemical combinations (never-mix list), organizing systems |
+| Phase 2, The Shell | Floors, walls, windows and vertical surfaces |
+| Phase 3, Rooms, Routines and Machines | Kitchen and bathroom, dishes, laundry, bedrooms, appliance maintenance |
+| Phase 4, The Full House Special | Deep clean for a house with pets; cleaners from the garden and pantry |
+| Toolbox | Self-resetting checklists, seasonal and yearly jobs, Rescue Mode, sleep help, quick-reference card, free resources, progress board, house log |
+
+The text assumes a household with pets and flags climate-specific items (hard water, dust, heat, storm season).
+
+## Editing the workshop
+
+The source is `courses/house/course.md`. Building requires Python 3 and no extra packages. Run from the repository folder.
+
+Command Prompt or shell:
 
 ```
 python tools/build_course.py
 ```
 
-This needs Python 3 and no extra packages. It regenerates `courses/house/course.js`, `courses/house/index.html` and the launcher's list. Edit only `course.md`, because the other two files get overwritten on every build. Keep the `id:` line at the top unchanged, or saved progress won't find the course.
+The build regenerates `courses/house/course.js`, `courses/house/index.html` and the launcher list.
+
+> [!NOTE]
+> Edit only `course.md`; generated files are overwritten on each build. Keep the `id:` line at the top unchanged, or saved progress no longer matches the course.
 
 ## Folder layout
 
-```
-index.html              launcher
-courses/house/          course.md (the source) and the generated page
-courses/catalog.js      generated workshop list for the launcher
-framework/              shared engine, widgets, theme and Twig art
-tools/build_course.py   the workshop builder
-LICENSE                 MIT (everything, art included)
-CREDITS.md              who made what
-```
+| Path | Content |
+|---|---|
+| `index.html` | Launcher |
+| `courses/house/` | `course.md` (source) and the generated page |
+| `courses/catalog.js` | Generated workshop list for the launcher |
+| `framework/` | Shared engine, widgets, theme and Twig art |
+| `tools/build_course.py` | Workshop builder |
+| `LICENSE` | MIT, covering code, text and art |
+| `CREDITS.md` | Attribution |
 
 ## License
 
-[MIT](LICENSE), all of it: code, workshop text and artwork. Twig and the signs are by **Emacartoon**, who released them under MIT. The icons and textures are original to this project. See [CREDITS.md](CREDITS.md).
+[MIT](LICENSE) covers code, workshop text and artwork. Twig and the signs are by **Emacartoon**, released under MIT. The icons and textures are original to this project. See [CREDITS.md](CREDITS.md).
 
-## Testing and feedback
+## Feedback
 
-This is a public test. If something reads wrong, breaks, or doesn't work for your brain, open an issue on the GitHub repository. Notes about what helped are welcome too.
+This is a public test. Report errors, breakage or content that does not work for a reader by opening an issue on the GitHub repository.
 
-This is general household information, not medical, veterinary or professional advice. Follow product labels, your appliance manuals, and your doctor or vet. In the US, Poison Control is 1-800-222-1222.
+> [!NOTE]
+> This is general household information, not medical, veterinary or professional advice. Follow product labels, appliance manuals and a doctor's or veterinarian's advice. US Poison Control: 1-800-222-1222.
